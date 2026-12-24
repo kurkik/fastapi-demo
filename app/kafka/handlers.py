@@ -1,7 +1,7 @@
 """Orders and billing on Kafka."""
 from faststream import Logger, Path
 
-from app.broker import kafka
+from app.broker import kafka, reporting
 from app.common.models import Invoice, Order
 from app.kafka.constants import INVOICES_TOPIC, ORDERS_TOPIC
 from app.kafka.service import accept_order
@@ -50,3 +50,8 @@ async def audit_invoice(invoice: Invoice) -> None:
 @kafka.subscriber(pattern="tenant-{tenant}.events")
 async def tenant_event(body: dict, tenant: str = Path()) -> None:
     await kafka.publish(body, f"tenant-{tenant}.archive")
+
+
+# Invoices for the monthly reports, on a broker of their own.
+@reporting.subscriber("reports")
+async def keep_report(invoice: Invoice) -> None: ...

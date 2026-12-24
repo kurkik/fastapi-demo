@@ -39,6 +39,6 @@ async def on_delay(shipment: Shipment) -> None:
 
 
 # A call chain through a service function, from every lost-shipment subject (`>`).
-@nats.subscriber("shipments.lost.>")
+@nats.subscriber("shipments.>.lost")
 async def on_lost(shipment: Shipment) -> None:
     await open_ticket(shipment)

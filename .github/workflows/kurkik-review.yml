@@ -1,5 +1,5 @@
 # Every pull request gets one comment with the messaging APIs it adds, removes or changes and the inspection findings.
-# The findings also go to code scanning. Needs the secret KURKIK_REVIEW_LICENSE_KEY; a pull request from a fork has no
+# The findings also go to code scanning. Needs the secret KURKIK_REVIEW_LICENSE_LEASE (an offline key); a pull request from a fork has no
 # secrets, so it is not reviewed.
 name: Kurkik Review
 
@@ -22,4 +22,4 @@ jobs:
       actions: read           # code scanning, while the repository is private
     uses: kurkik/kurkik-review/.github/workflows/review.yml@master   # pin a release tag once there is one
     secrets:
-      license-key: ${{ secrets.KURKIK_REVIEW_LICENSE_LEASE }}
+      license-lease: ${{ secrets.KURKIK_REVIEW_LICENSE_LEASE }}   # an offline key

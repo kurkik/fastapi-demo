@@ -66,6 +66,7 @@ kurkikr diff --base main
 ```
 
 In this repository on GitHub, `.github/workflows/kurkik-review.yml` posts the same report on every pull request.
+It needs an offline key in the repository secret `KURKIK_REVIEW_LICENSE_LEASE`, and sends the findings to code scanning.
 
 ## Run the shop
 

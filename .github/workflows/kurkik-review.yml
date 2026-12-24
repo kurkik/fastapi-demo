@@ -22,4 +22,4 @@ jobs:
       actions: read           # code scanning, while the repository is private
     uses: kurkik/kurkik-review/.github/workflows/review.yml@master   # pin a release tag once there is one
     secrets:
-      license-key: ${{ secrets.KURKIK_REVIEW_LICENSE_KEY }}
+      license-key: ${{ secrets.KURKIK_REVIEW_LICENSE_LEASE }}

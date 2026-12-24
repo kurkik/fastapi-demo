@@ -8,11 +8,6 @@ on:
   push:
     branches: [main]      # what a pull request's findings are compared with
 
-permissions:
-  contents: read
-  pull-requests: write
-  security-events: write
-
 concurrency:
   group: kurkik-review-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -20,11 +15,11 @@ concurrency:
 jobs:
   kurkik-review:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: Pakisan/kurkik-review@master   # pin a release tag once there is one
-        with:
-          license-key: ${{ secrets.KURKIK_REVIEW_LICENSE_KEY }}
-          upload-sarif: true
+    permissions:
+      contents: read
+      pull-requests: write    # the comment
+      security-events: write  # code scanning
+      actions: read           # code scanning, while the repository is private
+    uses: kurkik/kurkik-review/.github/workflows/review.yml@master   # pin a release tag once there is one
+    secrets:
+      license-key: ${{ secrets.KURKIK_REVIEW_LICENSE_KEY }}

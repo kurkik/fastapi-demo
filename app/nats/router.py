@@ -7,6 +7,6 @@ router = NatsRouter(prefix="warehouse.")
 
 
 @router.subscriber("stock.*", "stockers")
-@router.publisher("levels")
+@router.publisher("stock.levels")
 async def count_stock(level: StockLevel) -> StockLevel:
     return level
